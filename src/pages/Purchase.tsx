@@ -246,7 +246,7 @@ const Purchase = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 className="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden hover:shadow-xl transition-all duration-300 cursor-pointer"
-                onClick={() => window.location.href = `#/product/${product.id}`}
+                onClick={() => window.location.href = `/BLNC/pages/product/index.html#/product/${product.id}`}
               >
                 <div className="relative">
                   <img

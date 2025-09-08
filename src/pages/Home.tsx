@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Heart, Shield, Users, Award, ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
 
 const Home = () => {
   const features = [
@@ -132,19 +131,19 @@ const Home = () => {
               transition={{ duration: 0.8, delay: 0.7 }}
               className="flex flex-col sm:flex-row gap-4 justify-center"
             >
-              <Link
-                to="/nutrition-center"
+              <a
+                href="/BLNC/pages/nutrition-center/index.html"
                 className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-blue-400 via-purple-400 to-yellow-400 text-white font-semibold rounded-full hover:shadow-lg transform hover:scale-105 transition-all duration-200"
               >
                 開始您的健康之旅
                 <ArrowRight className="ml-2 h-5 w-5" />
-              </Link>
-              <Link
-                to="/about"
+              </a>
+              <a
+                href="/BLNC/pages/about/index.html"
                 className="inline-flex items-center px-8 py-4 bg-white text-gray-700 font-semibold rounded-full border-2 border-blue-200 hover:bg-blue-50 transition-all duration-200"
               >
                 了解更多
-              </Link>
+              </a>
             </motion.div>
             
             {/* Product Highlights */}
@@ -336,13 +335,13 @@ const Home = () => {
               <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
                 不再浪費時間和金錢在不適合的產品上，讓科學為您找到真正有效的營養方案
               </p>
-              <Link
-                to="/nutrition-center"
+              <a
+                href="/BLNC/pages/nutrition-center/index.html"
                 className="inline-flex items-center px-10 py-5 bg-gradient-to-r from-blue-400 via-purple-400 to-yellow-400 text-white font-semibold rounded-full text-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
               >
                 立即開始基因檢測
                 <ArrowRight className="ml-3 h-6 w-6" />
-              </Link>
+              </a>
             </div>
           </motion.div>
         </div>
@@ -362,13 +361,13 @@ const Home = () => {
             <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
               立即體驗我們的精準營養中心，獲得專屬於您的健康建議
             </p>
-            <Link
-              to="/nutrition-center"
+            <a
+              href="/BLNC/pages/nutrition-center/index.html"
              className="inline-flex items-center px-10 py-5 bg-gradient-to-r from-blue-400 via-purple-400 to-yellow-400 text-white font-semibold rounded-full text-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
             >
               立即開始檢測
               <ArrowRight className="ml-3 h-6 w-6" />
-            </Link>
+            </a>
           </motion.div>
         </div>
       </section>
@@ -426,11 +425,12 @@ const Home = () => {
                     維持神經健康
                   </div>
                 </div>
-                <button className="w-full px-4 py-3 bg-gradient-to-r from-secondary-400 to-secondary-500 text-white font-semibold rounded-xl hover:shadow-lg transform hover:scale-105 transition-all duration-200">
-                  <Link to="/product/ocean-magnesium" className="block">
-                    了解更多
-                  </Link>
-                </button>
+                <a 
+                  href="/BLNC/pages/product/index.html"
+                  className="block w-full px-4 py-3 bg-gradient-to-r from-secondary-400 to-secondary-500 text-white font-semibold rounded-xl hover:shadow-lg transform hover:scale-105 transition-all duration-200 text-center"
+                >
+                  了解更多
+                </a>
               </div>
             </motion.div>
 
@@ -668,12 +668,12 @@ const Home = () => {
                     專業營養師追蹤
                   </div>
                 </div>
-                <Link
-                  to="/nutrition-center"
+                <a
+                  href="/BLNC/pages/nutrition-center/index.html"
                   className="block w-full px-4 py-3 bg-gradient-to-r from-blue-400 via-purple-400 to-yellow-400 text-white font-semibold rounded-xl hover:shadow-lg transform hover:scale-105 transition-all duration-200 text-center"
                 >
                   立即檢測
-                </Link>
+                </a>
               </div>
             </motion.div>
           </div>

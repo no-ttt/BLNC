@@ -1,9 +1,47 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { useParams } from 'react-router-dom';
 
 const ProductDetail = () => {
-  const { id } = useParams();
+  const [id, setId] = useState('ocean-magnesium');
+  const [loading, setLoading] = useState(true);
+
+  // 從 URL 獲取產品 ID
+  const getProductId = () => {
+    try {
+      // 首先嘗試從 hash 參數獲取
+      const hash = window.location.hash;
+      console.log('Hash:', hash);
+      if (hash && hash.includes('/product/')) {
+        const segments = hash.split('/');
+        const productId = segments[segments.length - 1];
+        console.log('Product ID from hash:', productId);
+        if (productId) return productId;
+      }
+      
+      // 然後嘗試從查詢參數獲取
+      const urlParams = new URLSearchParams(window.location.search);
+      const productId = urlParams.get('product');
+      console.log('Product ID from query:', productId);
+      if (productId) return productId;
+      
+      // 最後嘗試從路徑獲取
+      const path = window.location.pathname;
+      const segments = path.split('/');
+      const pathProductId = segments[segments.length - 1] || 'ocean-magnesium';
+      console.log('Product ID from path:', pathProductId);
+      return pathProductId;
+    } catch (error) {
+      console.error('Error getting product ID:', error);
+      return 'ocean-magnesium';
+    }
+  };
+
+  useEffect(() => {
+    const productId = getProductId();
+    console.log('Final product ID:', productId);
+    setId(productId);
+    setLoading(false);
+  }, []);
 
   // 產品資料庫
   const productDatabase = {
@@ -63,6 +101,18 @@ const ProductDetail = () => {
       image: 'https://images.pexels.com/photos/3683092/pexels-photo-3683092.jpeg?auto=compress&cs=tinysrgb&w=1200'
     }
   };
+
+  // 載入中狀態
+  if (loading) {
+    return (
+      <div className="min-h-screen py-16 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-400 mx-auto mb-4"></div>
+          <p className="text-gray-600">載入中...</p>
+        </div>
+      </div>
+    );
+  }
 
   // 根據 URL 參數獲取產品資料
   const product = productDatabase[id as keyof typeof productDatabase];
